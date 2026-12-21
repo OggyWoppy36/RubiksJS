@@ -12,6 +12,7 @@ class Rubik {
         this.movingSlice = null;
         this.movingAngleOffset = 0;
         this.movingDir = 0;
+        this.queue = [];
     }
 
     #getSlices() {
@@ -23,7 +24,10 @@ class Rubik {
         }
     }
 
-    rotateSlice(type, layer, dir) {
+    rotateSlice(move) {
+        const type = move.type;
+        const layer = move.layer;
+        const dir = move.dir;
         if (!"xyz".includes(type) || type.length != 1) return;
         if (oob(layer)) return;
         let slice = null;
@@ -82,7 +86,18 @@ class Rubik {
             this.movingSlice = null;
             this.movingAngleOffset = 0;
             this.movingDir = 0;
+            if (this.queue.length > 0) this.dequeueMove()
         }
+    }
+
+    queueMove(move) {
+        this.queue.push(move);
+    }
+
+    dequeueMove() {
+        let move = this.queue.splice(0,1)[0];
+        console.log("queued: " + move);
+        this.rotateSlice(move);
     }
 
     display() {
@@ -106,6 +121,8 @@ class Rubik {
             }
             cubie.highlight = false;
         }
+        
     }
-      
+    
+    
 }

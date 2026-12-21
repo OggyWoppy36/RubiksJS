@@ -17,14 +17,16 @@ class Cubie {
         this.z = this.gz * SIZE;
     }
 
+    
+
     applyTurn90(axis, dir) {
-        const [nx, ny, nz] = rotateGridPoint90(axis, dir, this.gx, this.gy, this.gz);
+        const [nx, ny, nz] = rotatePoint(axis, dir, this.gx, this.gy, this.gz);
         this.gx = Math.round(nx);
         this.gy = Math.round(ny);
         this.gz = Math.round(nz);
         this.syncWorldPos();
 
-        this.orientation = mat4RotateAxis90(axis, dir, this.orientation);
+        this.orientation = RotateMat90(axis, dir, this.orientation);
     }
 
     populateFaces(x,y,z) {

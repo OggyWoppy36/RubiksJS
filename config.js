@@ -43,7 +43,6 @@ const Slice = Object.freeze({
 });
 
 
-// Column-major 4x4 matrix helpers for p5.js WEBGL applyMatrix()
 function mat4Identity() {
     return [
         1, 0, 0, 0,
@@ -53,9 +52,8 @@ function mat4Identity() {
     ];
 }
 
-// Computes R_axis(deg) * M in column-major order (left-multiplies M by a 90°/-90° rotation)
-function mat4RotateAxis90(axis, dir, m) {
-    // Sign matches p5.js rotateX / rotateY / rotateZ in right-handed WEBGL coords
+
+function RotateMat90(axis, dir, m) {
     const s = dir >= 0 ? 1 : -1;
     let r;
 
@@ -92,10 +90,10 @@ function mat4RotateAxis90(axis, dir, m) {
         ];
     }
 
-    return mat4Multiply(r, m);
+    return matMult(r, m);
 }
 
-function mat4Multiply(a, b) {
+function matMult(a, b) {
     const out = new Array(16).fill(0);
     for (let col = 0; col < 4; col++) {
         for (let row = 0; row < 4; row++) {
@@ -109,7 +107,7 @@ function mat4Multiply(a, b) {
     return out;
 }
 
-function rotateGridPoint90(axis, dir, x, y, z) {
+function rotatePoint(axis, dir, x, y, z) {
     const s = dir >= 0 ? 1 : -1;
     if (axis === "x") {
         return [x, -s * z, s * y];
