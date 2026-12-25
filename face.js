@@ -33,7 +33,7 @@ class Face {
         translate(0,-HALF-1,0);
         rotateX(90);
         fill(this.col);
-        plane(SIZE-10,SIZE-10);
+        plane(SIZE*0.9,SIZE*0.9);
         pop();
     }
 }

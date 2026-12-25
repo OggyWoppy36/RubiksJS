@@ -101,10 +101,7 @@ class Rubik {
     }
 
     display() {
-        // for (let cubie of this.cubies) {
-        //     cubie.display()
-        //     cubie.highlight = false
-        // }
+
 
         const activeCubies = this.movingSlice != null ? new Set(this.slices[this.movingSlice]) : null;
 

@@ -6,8 +6,7 @@ const SIDE = {
     "GREEN": 4,
     "YELLOW": 5,
 };
-var SIZE = 100;
-var HALF = 50;
+
 
 function get_side_angle(side) {
     switch(side) {

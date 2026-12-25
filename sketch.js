@@ -3,27 +3,40 @@ function preload() {
 }
 
 function setup() {
-    createCanvas(windowWidth,windowHeight,WEBGL)
-    angleMode(DEGREES)
-    noStroke()
-    cam = createEasyCam({ distance: 800 });
+    createCanvas(windowWidth,windowHeight,WEBGL);
+    SIZE = min(windowWidth,windowHeight)/8;
+    HALF = SIZE/2;
+    angleMode(DEGREES);
+    noStroke();
+    cam = createEasyCam({ 
+        distance: 800,
+        center: [0,0,0],
+        rotation: [0.96803497, -0.22492420, 0.11098377, 0]
+
+    });
+    cam.setPanScale(0);
+    cam.setZoomScale(0.0001);
+    cam.distance_max = 1400;
+    cam.distance_min = 650;
     speed = 5;
     cube = new Rubik()
     textFont(font);
     textSize(36);
     textAlign(CENTER, CENTER);
-    
-}
-
-function getSightedCubie(campos) {
-    
+    controlsText = createElement("controls",
+"Controls<br>MOUSE: Click+Drag to rotate cube<br>SHIFT: Opposite Turn<br>SPACE: Turn Center<br>S/D/F/J/K/L: Make Turns (Labelled)");
+    controlsText.position(10,10);
+    controlsText.style("font-size","24px");
+    controlsText.style("font-family","font")
+    controlsText.style("color","white");
+    //controlsText.size(200,200);
 }
 
 function keyPressed() {
     if (key === " ") return false;
     queue = (cube.movingSlice !== null);
 
-    const dir = (keyIsDown(16)) ? 1 : -1;
+    const dir = (keyIsDown(16)) ? -1 : 1;
     const k = key.toLowerCase();
     const space = keyIsDown(32);
 
@@ -57,15 +70,21 @@ function keyPressed() {
 
 function draw() {
     background(150,140,130);
-    indicateAxes()
-    //getSightedCubie(cam.camEYE).highlight = true
+    indicateKeys()
     cube.animate(speed);
     
     cube.display();
     
 }
 
-function indicateAxes() {
+
+function mousePressed() {
+    if (mouseButton == 'right' || mouseButton == 'center') {
+        return;
+    }
+}
+
+function indicateKeys() {
     const dist = 250;
     drawText("F", -dist, 0, 0);
     drawText("J", dist, 0, 0);
